@@ -56,7 +56,7 @@ obsidian-llm-wiki/
 将本仓库克隆或复制到你的 Agent 技能目录：
 
 ```bash
-git clone https://github.com/<your-username>/obsidian-llm-wiki.git
+git clone https://github.com/y1598986348-ship-it/obsidian-llm-wiki.git
 ```
 
 常见技能目录位置：
