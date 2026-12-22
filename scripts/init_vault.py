@@ -88,32 +88,30 @@ def main() -> int:
     reg_yaml = f"""version: "2.0"
 updated: "{today}"
 entities:
-  - id: "ent-concept-pa"
-    canonical: "身体活动"
+  - id: "ent-concept-rag"
+    canonical: "检索增强生成"
     type: "concept"
     category: "概念"
     domain: "示例领域"
     scope: "knowledge"
     aliases:
-      - "physical activity"
-      - "PA"
-      - "体力活动"
-    disambiguation: "骨骼肌收缩引起能耗高于静息状态的所有活动；体育锻炼是其有计划的子集。"
-    wiki_path: "wiki/{cfg['entities']}/{ent_concept_dir}/身体活动.md"
+      - "RAG"
+      - "Retrieval-Augmented Generation"
+    disambiguation: "在生成前先检索外部知识库并注入上下文的技术范式，区别于纯参数记忆或微调。"
+    wiki_path: "wiki/{cfg['entities']}/{ent_concept_dir}/检索增强生成.md"
 """
     created += int(write_if_missing(reg_path, reg_yaml))
 
     # Starter entity page
     ent_md = f"""---
-title: "身体活动"
+title: "检索增强生成"
 type: concept
 domain: "示例领域"
 subdomain: "核心概念"
-summary: "骨骼肌收缩引起能耗高于静息状态的所有活动（同义归并：physical activity / PA / 体力活动）。"
+summary: "在生成前先检索外部知识库并注入上下文的技术范式（同义归并：RAG / Retrieval-Augmented Generation）。"
 aliases:
-  - "physical activity"
-  - "PA"
-  - "体力活动"
+  - "RAG"
+  - "Retrieval-Augmented Generation"
 entities: []
 tags:
   - domain/example
@@ -122,18 +120,18 @@ created: "{today}"
 updated: "{today}"
 ---
 
-# 身体活动
+# 检索增强生成
 
 ## 一句话定义
 
-> 骨骼肌收缩引起能耗高于静息状态的所有身体动作。
+> 在生成回答前先从外部知识库检索相关片段并注入上下文的技术范式。
 
 ## 相关链接
 
 - 实体索引：[[{Path(cfg['disambig_name']).stem}]]
 - 全局索引：[[index]]
 """
-    created += int(write_if_missing(wiki / cfg["entities"] / ent_concept_dir / "身体活动.md", ent_md))
+    created += int(write_if_missing(wiki / cfg["entities"] / ent_concept_dir / "检索增强生成.md", ent_md))
 
     # Entity disambiguation index
     disambig_md = f"""---
@@ -144,7 +142,7 @@ subdomain: "实体消歧"
 summary: "汇总全库规范实体、别名/旧称与消歧说明，与 entities-registry.yaml 保持同步。"
 aliases: []
 entities:
-  - "身体活动"
+  - "检索增强生成"
 tags:
   - domain/meta
   - type/moc
@@ -158,7 +156,7 @@ updated: "{today}"
 
 | 规范实体 | 别名 | 领域 | 消歧说明 |
 |---|---|---|---|
-| [[身体活动]] | `physical activity / PA / 体力活动` | 示例领域 | 体育锻炼是有计划的子集 |
+| [[检索增强生成]] | `RAG / Retrieval-Augmented Generation` | 示例领域 | 区别于纯参数记忆或微调 |
 """
     created += int(write_if_missing(wiki / cfg["entities"] / cfg["disambig_name"], disambig_md))
 

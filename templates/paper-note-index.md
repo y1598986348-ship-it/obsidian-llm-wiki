@@ -2,7 +2,7 @@
 title: "{{论文题目原文}}"
 type: paper
 domain: "{{领域名称}}"
-subdomain: "{{主题子目录，如 01-现状}}"
+subdomain: "{{主题子目录，如 01-综述}}"
 summary: "{{1-2句中文/英文摘要，包含研究对象与核心发现}}"
 aliases: []
 entities: []

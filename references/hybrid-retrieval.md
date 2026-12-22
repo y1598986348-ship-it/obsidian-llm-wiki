@@ -51,5 +51,5 @@ uv run --project scripts/retrieval python scripts/retrieval/build_index.py --vau
 uv run --project scripts/retrieval python scripts/retrieval/search.py --vault "<VAULT>" "查询词" --top-k 5 --exclude-personal
 
 # 跨语言并包含全文层
-uv run --project scripts/retrieval python scripts/retrieval/search.py --vault "<VAULT>" "sarcopenia WHO 600 MET" --include-fulltext
+uv run --project scripts/retrieval python scripts/retrieval/search.py --vault "<VAULT>" "RAG 检索增强生成 评估" --include-fulltext
 ```
