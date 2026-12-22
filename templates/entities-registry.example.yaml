@@ -1,0 +1,27 @@
+version: "2.0"
+updated: "2026-01-01"
+entities:
+  - id: "ent-concept-pa"
+    canonical: "身体活动"
+    type: "concept"
+    category: "概念"
+    domain: "示例领域"
+    scope: "knowledge"
+    aliases:
+      - "physical activity"
+      - "PA"
+      - "体力活动"
+    disambiguation: "骨骼肌收缩引起的能耗高于静息状态的所有活动；'体育锻炼'是其有计划的子集。"
+    wiki_path: "wiki/01-实体库/概念/身体活动.md"
+
+  - id: "ent-journal-example"
+    canonical: "示例期刊新名"
+    type: "entity"
+    category: "期刊与文献消歧"
+    domain: "示例领域"
+    scope: "knowledge"
+    aliases:
+      - "示例期刊旧名"
+      - "Example Journal"
+    disambiguation: "示范期刊更名消歧：旧名与新名统一归并至规范名。"
+    wiki_path: "wiki/01-实体库/期刊与文献消歧/示例期刊新名.md"
